@@ -6,7 +6,7 @@ from common import AQUA, BLUE, ORANGE, YELLOW, save
 
 from ml_from_scratch.initializers import he, lsuv, orthogonal, small_normal
 from ml_from_scratch.network import MLP
-from ml_from_scratch.optimizers import SGD, AdaGrad, Adam
+from ml_from_scratch.optimizers import SGD, Adam
 
 SIZES = [2, 16, 16, 16, 2]
 EPOCHS = 60
@@ -15,8 +15,6 @@ SEEDS = range(20)
 LEARNING_RATES = [0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
 OPTIMIZERS = {
     "SGD": lambda lr: SGD(lr),
-    "Momentum": lambda lr: SGD(lr, momentum=0.9),
-    "AdaGrad": lambda lr: AdaGrad(lr),
     "Adam": lambda lr: Adam(lr),
 }
 INITIALIZERS = {
@@ -67,11 +65,10 @@ def main() -> None:
             }
             print(opt_name, init_name, numbers[f"{opt_name} | {init_name}"], flush=True)
 
-    fig, axes = plt.subplots(1, 3, figsize=(13, 4), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True, layout="constrained")
     epochs = np.arange(1, EPOCHS + 1)
     colors = [BLUE, ORANGE, AQUA, YELLOW]
     panels = [
-        ("Optimisers (He initialisation)", [(o, "He", o) for o in OPTIMIZERS]),
         ("Initialisation with plain SGD", [("SGD", i, i) for i in INITIALIZERS]),
         ("Initialisation with Adam", [("Adam", i, i) for i in INITIALIZERS]),
     ]

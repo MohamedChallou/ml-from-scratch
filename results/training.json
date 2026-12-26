@@ -27,62 +27,6 @@
     "accuracy_min": 0.964,
     "loss_mean": 0.0248
   },
-  "Momentum | N(0, 0.1\u00b2)": {
-    "learning_rate": 0.1,
-    "accuracy_mean": 0.987,
-    "accuracy_std": 0.0068,
-    "accuracy_min": 0.97,
-    "loss_mean": 0.0313
-  },
-  "Momentum | He": {
-    "learning_rate": 0.1,
-    "accuracy_mean": 0.9922,
-    "accuracy_std": 0.0055,
-    "accuracy_min": 0.98,
-    "loss_mean": 0.0207
-  },
-  "Momentum | Orthogonal": {
-    "learning_rate": 0.3,
-    "accuracy_mean": 0.9353,
-    "accuracy_std": 0.1458,
-    "accuracy_min": 0.5,
-    "loss_mean": 0.1098
-  },
-  "Momentum | LSUV": {
-    "learning_rate": 0.03,
-    "accuracy_mean": 0.9968,
-    "accuracy_std": 0.002,
-    "accuracy_min": 0.992,
-    "loss_mean": 0.0143
-  },
-  "AdaGrad | N(0, 0.1\u00b2)": {
-    "learning_rate": 0.1,
-    "accuracy_mean": 0.9667,
-    "accuracy_std": 0.1081,
-    "accuracy_min": 0.5,
-    "loss_mean": 0.0567
-  },
-  "AdaGrad | He": {
-    "learning_rate": 0.1,
-    "accuracy_mean": 0.9962,
-    "accuracy_std": 0.0018,
-    "accuracy_min": 0.993,
-    "loss_mean": 0.011
-  },
-  "AdaGrad | Orthogonal": {
-    "learning_rate": 0.1,
-    "accuracy_mean": 0.9954,
-    "accuracy_std": 0.0028,
-    "accuracy_min": 0.988,
-    "loss_mean": 0.0126
-  },
-  "AdaGrad | LSUV": {
-    "learning_rate": 0.1,
-    "accuracy_mean": 0.9969,
-    "accuracy_std": 0.0016,
-    "accuracy_min": 0.993,
-    "loss_mean": 0.0112
-  },
   "Adam | N(0, 0.1\u00b2)": {
     "learning_rate": 0.03,
     "accuracy_mean": 0.9955,

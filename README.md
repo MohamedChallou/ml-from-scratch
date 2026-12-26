@@ -5,7 +5,7 @@
 [![Tests](https://github.com/MohamedChallou/ml-from-scratch/actions/workflows/tests.yml/badge.svg)](https://github.com/MohamedChallou/ml-from-scratch/actions/workflows/tests.yml)
 
 Random forest, support vector machine, kernel logistic regression and neural networks, implemented
-with NumPy only. The tests check the code against scikit-learn and numerical gradients, and four
+with NumPy only. The tests check the code against scikit-learn and numerical gradients, and three
 experiments show why the methods work.
 
 **Results:** The random forest reaches 96.97 % on handwritten digits, level with scikit-learn's
@@ -20,8 +20,8 @@ experiments show why the methods work.
 | [`forest.py`](src/ml_from_scratch/forest.py) | decision tree with information gain, bagging, random forest | scikit-learn's tree predictions |
 | [`linear_svm.py`](src/ml_from_scratch/linear_svm.py) | linear SVM trained with Pegasos | objective of scikit-learn's `SVC` |
 | [`kernel_logistic.py`](src/ml_from_scratch/kernel_logistic.py) | linear, polynomial and RBF kernel; kernel logistic regression | scikit-learn's kernels and `LogisticRegression` |
-| [`network.py`](src/ml_from_scratch/network.py) | network of any depth, backpropagation, dropout, L1/L2, early stopping | numerical gradients |
-| [`optimizers.py`](src/ml_from_scratch/optimizers.py) | SGD, momentum, AdaGrad, Adam | values computed from the formulas |
+| [`network.py`](src/ml_from_scratch/network.py) | network of any depth, backpropagation | numerical gradients |
+| [`optimizers.py`](src/ml_from_scratch/optimizers.py) | SGD, Adam | values computed from the formulas |
 | [`initializers.py`](src/ml_from_scratch/initializers.py) | He, orthogonal, LSUV | expected variance and orthogonality |
 
 scikit-learn only supplies data sets and reference results.
@@ -109,25 +109,6 @@ its own learning rate, chosen on separate seeds.
   small random weights, the average is 93.2 %, and the worst of 20 runs stays at 50 %, which is guessing.
 - **Adam hardly does:** all four initialisations end between 99.6 % and 99.8 %.
 
-### 4. Which regularisation helps against overfitting?
-
-A network with two hidden layers of 64 units is trained on only 100 noisy points (20 seeds, 2,000
-test points each):
-
-| Method | Training accuracy in % | Test accuracy in % | Test loss |
-|---|---:|---:|---:|
-| None | 95.5 | 84.7 ± 1.8 | 1.00 |
-| Dropout | 89.2 | 85.3 ± 2.0 | 0.46 |
-| Early stopping | 87.9 | 85.0 ± 1.4 | 0.37 |
-| L1 | 91.2 | 86.6 ± 0.9 | 0.36 |
-| **L2** | 91.3 | **87.1 ± 1.0** | **0.32** |
-
-Accuracy changes little, but the mean loss drops by more than half with every method, and it drops in
-every run:
-without regularisation the network is far too confident in its mistakes.
-
-![Decision boundaries for one seed](results/regularization.png)
-
 ## Run it yourself
 
 Requires Python 3.12 or newer.
@@ -145,7 +126,6 @@ pytest
 python experiments/random_forest.py    # about 2 minutes on 4 cores
 python experiments/ionosphere.py       # about 1 minute, downloads 75 KB
 python experiments/training.py         # about 1 minute
-python experiments/regularization.py   # about 1 minute
 ```
 
 ```python
@@ -158,9 +138,7 @@ predictions = forest.predict(X_test)
 ## From coursework to this repository
 
 This repository builds on exercises for the courses *Machine Learning* and *Deep Learning* in my
-master's programme at Heinrich Heine University Düsseldorf (winter semester 2026/27). Momentum,
-AdaGrad, dropout, the L1/L2 penalties and early stopping do not come from my own solutions; Claude
-wrote them for this repository. The course notebooks also contained given code, such as the network's
+master's programme at Heinrich Heine University Düsseldorf (winter semester 2026/27). The course notebooks also contained given code, such as the network's
 forward and backward pass. Neither the notebooks nor the exercise texts are included here; the code was rewritten as a
 package. The revision changed:
 
@@ -175,9 +153,7 @@ package. The revision changed:
 
 - The code is written to be read, not for speed. scikit-learn is much faster.
 - Kernel logistic regression stores an N × N matrix and is therefore limited to small data sets.
-- The spirals and the moons are synthetic. Results 3 and 4 do not transfer automatically to real
-  data.
-- In experiment 4 the best dropout rate (0.7) lies at the edge of the values tried.
+- The spirals are synthetic. The results of experiment 3 do not transfer automatically to real data.
 
 ## Use of AI
 
@@ -189,7 +165,7 @@ and drafted the rest of this README.
 
 ## Data and references
 
-- Digits and moons: [scikit-learn](https://scikit-learn.org/stable/datasets.html)
+- Digits: [scikit-learn](https://scikit-learn.org/stable/datasets.html)
 - Sigillito, V., Wing, S., Hutton, L., & Baker, K. (1989).
   [Ionosphere](https://doi.org/10.24432/C5W01B). UCI Machine Learning Repository, CC BY 4.0.
   Downloaded by the script, not included here.

@@ -6,7 +6,7 @@
 
 Random Forest, Support Vector Machine, logistische Regression mit Kernel und neuronale Netze, nur
 mit NumPy umgesetzt. Die Tests vergleichen den Code mit scikit-learn und numerischen Gradienten, und
-vier Experimente zeigen, warum die Verfahren funktionieren.
+drei Experimente zeigen, warum die Verfahren funktionieren.
 
 **Ergebnisse:** Der Random Forest erreicht auf handgeschriebenen Ziffern 96,97 % und liegt damit
 gleichauf mit scikit-learn (96,89 %). Auf Radardaten verbessert ein RBF-Kernel die logistische
@@ -21,8 +21,8 @@ Regression von 87,3 % auf 95,2 %.
 | [`forest.py`](src/ml_from_scratch/forest.py) | Entscheidungsbaum mit Informationsgewinn, Bagging, Random Forest | Vorhersagen des Baums von scikit-learn |
 | [`linear_svm.py`](src/ml_from_scratch/linear_svm.py) | lineare SVM, trainiert mit Pegasos | Zielfunktion von scikit-learns `SVC` |
 | [`kernel_logistic.py`](src/ml_from_scratch/kernel_logistic.py) | linearer, polynomieller und RBF-Kernel; logistische Regression mit Kernel | Kernel und `LogisticRegression` von scikit-learn |
-| [`network.py`](src/ml_from_scratch/network.py) | Netz beliebiger Tiefe, Backpropagation, Dropout, L1/L2, Early Stopping | numerische Gradienten |
-| [`optimizers.py`](src/ml_from_scratch/optimizers.py) | SGD, Momentum, AdaGrad, Adam | aus den Formeln berechnete Werte |
+| [`network.py`](src/ml_from_scratch/network.py) | Netz beliebiger Tiefe, Backpropagation | numerische Gradienten |
+| [`optimizers.py`](src/ml_from_scratch/optimizers.py) | SGD, Adam | aus den Formeln berechnete Werte |
 | [`initializers.py`](src/ml_from_scratch/initializers.py) | He, orthogonal, LSUV | erwartete Varianz und Orthogonalität |
 
 scikit-learn liefert nur Datensätze und Vergleichswerte.
@@ -116,25 +116,6 @@ Kombination bekommt ihre eigene Lernrate, die auf getrennten Seeds gewählt wird
   Läufen bleibt bei 50 %, also beim Raten.
 - **Adam kaum:** Alle vier Initialisierungen enden zwischen 99,6 % und 99,8 %.
 
-### 4. Welche Regularisierung hilft gegen Overfitting?
-
-Ein Netz mit zwei verdeckten Schichten zu je 64 Neuronen wird auf nur 100 verrauschten Punkten
-trainiert (20 Seeds, je 2.000 Testpunkte):
-
-| Verfahren | Trainingsgenauigkeit in % | Testgenauigkeit in % | Testverlust |
-|---|---:|---:|---:|
-| Keines | 95,5 | 84,7 ± 1,8 | 1,00 |
-| Dropout | 89,2 | 85,3 ± 2,0 | 0,46 |
-| Early Stopping | 87,9 | 85,0 ± 1,4 | 0,37 |
-| L1 | 91,2 | 86,6 ± 0,9 | 0,36 |
-| **L2** | 91,3 | **87,1 ± 1,0** | **0,32** |
-
-Die Genauigkeit ändert sich wenig, aber der mittlere Verlust sinkt mit jedem Verfahren um mehr als
-die Hälfte, und er sinkt in jedem Lauf: Ohne Regularisierung ist sich das Netz bei seinen Fehlern viel
-zu sicher.
-
-![Entscheidungsgrenzen für einen Seed](results/regularization.png)
-
 ## Selbst ausführen
 
 Benötigt Python 3.12 oder neuer.
@@ -152,7 +133,6 @@ pytest
 python experiments/random_forest.py    # etwa 2 Minuten auf 4 Kernen
 python experiments/ionosphere.py       # etwa 1 Minute, lädt 75 KB herunter
 python experiments/training.py         # etwa 1 Minute
-python experiments/regularization.py   # etwa 1 Minute
 ```
 
 ```python
@@ -165,9 +145,7 @@ predictions = forest.predict(X_test)
 ## Von den Übungen zu diesem Repository
 
 Dieses Repository baut auf Übungen der Kurse *Machine Learning* und *Deep Learning* in meinem
-Masterstudium an der Heinrich-Heine-Universität Düsseldorf auf (Wintersemester 2026/27). Momentum,
-AdaGrad, Dropout, die L1/L2-Strafterme und Early Stopping stammen nicht aus eigenen Lösungen, Claude
-hat sie für dieses Repository geschrieben. Die Kurs-Notebooks enthielten auch vorgegebenen Code, zum
+Masterstudium an der Heinrich-Heine-Universität Düsseldorf auf (Wintersemester 2026/27). Die Kurs-Notebooks enthielten auch vorgegebenen Code, zum
 Beispiel den Vorwärts- und Rückwärtsdurchlauf des Netzes. Weder die Notebooks noch die Aufgabentexte sind hier enthalten; der
 Code wurde als Paket neu geschrieben. Das hat sich dabei geändert:
 
@@ -184,9 +162,8 @@ Code wurde als Paket neu geschrieben. Das hat sich dabei geändert:
   schneller.
 - Die logistische Regression mit Kernel speichert eine N × N-Matrix und eignet sich deshalb nur für
   kleine Datensätze.
-- Spiralen und Halbmonde sind synthetisch. Die Ergebnisse 3 und 4 lassen sich nicht automatisch auf
+- Die Spiralen sind synthetisch. Die Ergebnisse aus Experiment 3 lassen sich nicht automatisch auf
   echte Daten übertragen.
-- In Experiment 4 liegt die beste Dropout-Rate (0,7) am Rand der getesteten Werte.
 
 ## Einsatz von KI
 
@@ -199,7 +176,7 @@ behoben, die Tests geschrieben, die Experimente ausgeführt und den Rest dieses 
 
 ## Daten und Quellen
 
-- Ziffern und Halbmonde: [scikit-learn](https://scikit-learn.org/stable/datasets.html)
+- Ziffern: [scikit-learn](https://scikit-learn.org/stable/datasets.html)
 - Sigillito, V., Wing, S., Hutton, L., & Baker, K. (1989).
   [Ionosphere](https://doi.org/10.24432/C5W01B). UCI Machine Learning Repository, CC BY 4.0. Das
   Skript lädt die Daten herunter, sie sind hier nicht enthalten.

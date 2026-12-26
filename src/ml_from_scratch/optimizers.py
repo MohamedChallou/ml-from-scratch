@@ -8,36 +8,14 @@ Arrays = list[np.ndarray]
 
 
 class SGD:
-    """Gradient descent, with momentum if `momentum` > 0."""
+    """Plain gradient descent on mini-batches."""
 
-    def __init__(self, lr: float = 0.1, momentum: float = 0.0):
+    def __init__(self, lr: float = 0.1):
         self.lr = lr
-        self.momentum = momentum
-        self.velocity: Arrays | None = None
 
     def step(self, params: Arrays, grads: Arrays) -> None:
-        if self.velocity is None:
-            self.velocity = [np.zeros_like(p) for p in params]
-        for p, g, v in zip(params, grads, self.velocity, strict=True):
-            v *= self.momentum
-            v -= self.lr * g
-            p += v
-
-
-class AdaGrad:
-    """Scales each step by the root of the sum of all past squared gradients."""
-
-    def __init__(self, lr: float = 0.1, eps: float = 1e-8):
-        self.lr = lr
-        self.eps = eps
-        self.squared: Arrays | None = None
-
-    def step(self, params: Arrays, grads: Arrays) -> None:
-        if self.squared is None:
-            self.squared = [np.zeros_like(p) for p in params]
-        for p, g, s in zip(params, grads, self.squared, strict=True):
-            s += g**2
-            p -= self.lr * g / (np.sqrt(s) + self.eps)
+        for p, g in zip(params, grads, strict=True):
+            p -= self.lr * g
 
 
 class Adam:
