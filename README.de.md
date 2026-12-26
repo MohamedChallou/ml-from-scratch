@@ -165,9 +165,10 @@ predictions = forest.predict(X_test)
 ## Von den Übungen zu diesem Repository
 
 Dieses Repository baut auf Übungen der Kurse *Machine Learning* und *Deep Learning* in meinem
-Masterstudium an der Heinrich-Heine-Universität Düsseldorf auf (Wintersemester 2026/27). Momentum
-und AdaGrad stammen nicht aus eigenen Lösungen, Claude hat sie für dieses Repository geschrieben. Die Kurs-Notebooks enthielten auch vorgegebenen Code, zum Beispiel den Vorwärts- und
-Rückwärtsdurchlauf des Netzes. Weder die Notebooks noch die Aufgabentexte sind hier enthalten; der
+Masterstudium an der Heinrich-Heine-Universität Düsseldorf auf (Wintersemester 2026/27). Momentum,
+AdaGrad, Dropout, die L1/L2-Strafterme und Early Stopping stammen nicht aus eigenen Lösungen, Claude
+hat sie für dieses Repository geschrieben. Die Kurs-Notebooks enthielten auch vorgegebenen Code, zum
+Beispiel den Vorwärts- und Rückwärtsdurchlauf des Netzes. Weder die Notebooks noch die Aufgabentexte sind hier enthalten; der
 Code wurde als Paket neu geschrieben. Das hat sich dabei geändert:
 
 | | Übungen | Dieses Repository |
@@ -175,7 +176,6 @@ Code wurde als Paket neu geschrieben. Das hat sich dabei geändert:
 | Random Forest | eine Aufteilung: 96,9 %, scikit-learn 97,6 % | zehn Aufteilungen: 96,97 % gegen 96,89 % |
 | Logistische Regression mit Kernel | eine Aufteilung: 97,1 % gegen 91,4 % beim linearen Modell | 20 Aufteilungen: 95,2 % gegen 87,3 % |
 | He-Initialisierung | falsche Eingangsgröße ab der zweiten Schicht, Gewichte zu groß | Eingangsgröße jeder Schicht, durch Test abgesichert |
-| Dropout, L1 und L2 | unfertig, Training brach mit einem Fehler ab | funktionsfähig und mit numerischen Gradienten geprüft |
 | Netz | fest auf vier Schichten | beliebige Tiefe |
 
 ## Grenzen
@@ -190,10 +190,11 @@ Code wurde als Paket neu geschrieben. Das hat sich dabei geändert:
 
 ## Einsatz von KI
 
-Abgesehen von Momentum und AdaGrad stammen die ursprünglichen Übungslösungen von mir, ebenso die mit „Meine Auswertung aus der Übung“
-gekennzeichneten Abschnitte (gekürzt) und viele der erklärenden Kommentare im Code (übersetzt und
-angepasst). Die Überarbeitung entstand mit Claude
-(Anthropic): Claude hat den Code als dieses Paket neu geschrieben, die oben genannten Fehler
+Die ursprünglichen Lösungen zu Random Forest, SVM, Kerneln, logistischer Regression mit Kernel, den
+Initialisierungen und Adam stammen von mir. Das gilt auch für die mit „Meine Auswertung aus der
+Übung“ gekennzeichneten Abschnitte (gekürzt) und viele der erklärenden Kommentare im Code (übersetzt
+und angepasst). Die Überarbeitung entstand mit Claude
+(Anthropic): Claude hat den Code als dieses Paket neu geschrieben, den oben genannten Fehler
 behoben, die Tests geschrieben, die Experimente ausgeführt und den Rest dieses README entworfen.
 
 ## Daten und Quellen

@@ -158,9 +158,10 @@ predictions = forest.predict(X_test)
 ## From coursework to this repository
 
 This repository builds on exercises for the courses *Machine Learning* and *Deep Learning* in my
-master's programme at Heinrich Heine University Düsseldorf (winter semester 2026/27). Momentum and
-AdaGrad do not come from my own solutions; Claude wrote them for this repository. The course notebooks also contained given code, such as the network's forward and backward
-pass. Neither the notebooks nor the exercise texts are included here; the code was rewritten as a
+master's programme at Heinrich Heine University Düsseldorf (winter semester 2026/27). Momentum,
+AdaGrad, dropout, the L1/L2 penalties and early stopping do not come from my own solutions; Claude
+wrote them for this repository. The course notebooks also contained given code, such as the network's
+forward and backward pass. Neither the notebooks nor the exercise texts are included here; the code was rewritten as a
 package. The revision changed:
 
 | | Exercises | This repository |
@@ -168,7 +169,6 @@ package. The revision changed:
 | Random forest | one split: 96.9 %, scikit-learn 97.6 % | ten splits: 96.97 % against 96.89 % |
 | Kernel logistic regression | one split: 97.1 % against 91.4 % for the linear model | 20 splits: 95.2 % against 87.3 % |
 | He initialisation | wrong fan-in from the second layer on, weights too large | fan-in of each layer, covered by a test |
-| Dropout, L1 and L2 | unfinished, training stopped with an error | working and verified with numerical gradients |
 | Network | fixed at four layers | any depth |
 
 ## Limitations
@@ -181,10 +181,10 @@ package. The revision changed:
 
 ## Use of AI
 
-Apart from momentum and AdaGrad, the original exercise solutions are mine, and so are the passages
-marked "My analysis from the exercise" (shortened, spelling corrected) and many of the explanatory code comments (translated and
-adapted). The revision was done with Claude (Anthropic): it rewrote
-the code as this package, corrected the errors listed above, wrote the tests, ran the experiments
+The original solutions for the random forest, the SVM, the kernels, kernel logistic regression, the
+initialisation methods and Adam are mine. So are the passages marked "My analysis from the exercise"
+(shortened, spelling corrected) and many of the explanatory code comments (translated and adapted).
+The revision was done with Claude (Anthropic): it rewrote the code as this package, corrected the error listed above, wrote the tests, ran the experiments
 and drafted the rest of this README.
 
 ## Data and references
