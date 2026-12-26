@@ -1,0 +1,32 @@
+{
+  "Majority class": {
+    "mean": 0.6429,
+    "std": 0.0,
+    "min": 0.6429,
+    "max": 0.6429
+  },
+  "Linear SVM": {
+    "mean": 0.8557,
+    "std": 0.0335,
+    "min": 0.7571,
+    "max": 0.9
+  },
+  "Logistic regression": {
+    "mean": 0.8729,
+    "std": 0.0274,
+    "min": 0.8286,
+    "max": 0.9286
+  },
+  "RBF kernel logistic regression": {
+    "mean": 0.9521,
+    "std": 0.0249,
+    "min": 0.9,
+    "max": 0.9857
+  },
+  "test_points_per_split": 70,
+  "kernel_vs_logistic_regression": {
+    "better": 20,
+    "equal": 0,
+    "worse": 0
+  }
+}
